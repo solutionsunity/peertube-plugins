@@ -7,7 +7,7 @@ domain with a long edge TTL), a deleted video's files are gone from storage but 
 may keep serving its copies, to anyone holding the direct link, until they expire. After a takedown,
 a moderator presses the button and Cloudflare drops its copies.
 
-Status: in design (version 1: manual).
+Status: 0.1.0, running on its first instance.
 
 ## When a purge is needed
 
@@ -17,16 +17,21 @@ so edits, re-transcoding, new thumbnails and replaced files never leave stale co
 
 Deleting is the takedown. Blocking a video or making it private removes no file from storage.
 
-## Version 1
+## What it does
 
-- **Page** for moderators and administrators, linked from the left menu: a *Purge media cache*
-  button, and when and by whom the last purge was run.
+- **Page** for moderators and administrators (`/p/cache-purge`), linked from the left menu's
+  Administration section: a *Purge media cache* button, and when and by whom the last purge was run.
 - The button purges everything cached for the media hostname. Files still in storage are simply
   fetched again on the next view.
 - **Settings** (administrators): Cloudflare API token (Zone Read and Cache Purge on the zone), and
   the media hostname, e.g. `media.example.com`. The zone is looked up from the hostname.
 
-## Not in version 1 (deliberate scope)
+## Install
+
+From the instance's admin panel (Plugins/Themes, search "cloudflare"), or
+`npm run plugin:install -- --npm-name peertube-plugin-cloudflare-purge`. Then fill the two settings.
+
+## Not included (deliberate scope)
 
 Automatic purging. PeerTube has no takedown signal: a delete looks the same whether it is cleanup or
 a takedown. If it is ever built:

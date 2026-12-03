@@ -1,0 +1,9 @@
+{
+  "Purge media cache": "تفريغ ذاكرة الوسائط المؤقتة",
+  "Administration": "الإدارة",
+  "This page is for moderators and administrators.": "هذه الصفحة للمشرفين والمديرين.",
+  "After deleting a video that must stop being reachable, purge the media cache: the delivery network drops its copies of every media file. Files still in storage are fetched again on the next view.": "بعد حذف فيديو يجب ألا يبقى متاحًا، فرّغ ذاكرة الوسائط المؤقتة: تتخلص شبكة التوزيع من نسخها لجميع ملفات الوسائط، وتُجلب الملفات الباقية في التخزين من جديد عند المشاهدة التالية.",
+  "Last purge:": "آخر تفريغ:",
+  "No purge has been run yet.": "لم يُجرَ أي تفريغ بعد.",
+  "Media cache purged.": "تم تفريغ ذاكرة الوسائط المؤقتة."
+}

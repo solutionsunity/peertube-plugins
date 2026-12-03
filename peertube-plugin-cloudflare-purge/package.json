@@ -1,0 +1,16 @@
+{
+  "name": "peertube-plugin-cloudflare-purge",
+  "version": "0.1.0",
+  "description": "A \"purge the media cache\" button for moderators and administrators, for PeerTube media served through Cloudflare",
+  "license": "AGPL-3.0",
+  "engine": { "peertube": ">=8.3.0" },
+  "keywords": [ "peertube", "plugin", "cloudflare", "cache" ],
+  "homepage": "https://github.com/solutionsunity/peertube-plugins/tree/main/peertube-plugin-cloudflare-purge",
+  "author": "Solutions Unity",
+  "bugs": "https://github.com/solutionsunity/peertube-plugins/issues",
+  "library": "./main.js",
+  "staticDirs": {},
+  "css": [ "assets/style.css" ],
+  "clientScripts": [ { "script": "client/common.js", "scopes": [ "common" ] } ],
+  "translations": { "ar": "./languages/ar.json" }
+}
