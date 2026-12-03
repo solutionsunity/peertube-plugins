@@ -1,17 +1,42 @@
 # peertube-plugin-cloudflare-purge
 
-Purge files from Cloudflare's cache when PeerTube removes them from object storage.
+A "purge the media cache" button for moderators and administrators.
 
-When PeerTube deletes or replaces a video file, caption or image in object storage, this plugin
-purges its public URL from Cloudflare, so the edge stops serving it.
+When PeerTube's public media is served through Cloudflare (for example an R2 bucket behind a custom
+domain with a long edge TTL), a deleted video's files are gone from storage but Cloudflare's edge
+may keep serving its copies, to anyone holding the direct link, until they expire. After a takedown,
+a moderator presses the button and Cloudflare drops its copies.
 
-Status: planned.
+Status: in design (version 1: manual).
 
-- Acts on v9 hooks: `action:api.video.deleted`, `action:api.video.updated`,
-  `action:api.video.file-updated`, `action:api.video-caption.deleted`,
-  `action:api.video-channel.deleted`, `action:api.user.deleted`.
-- Settings: Cloudflare API token (Zone Read + Cache Purge), media hostname. The zone ID is looked up.
-- Gap: files removed by background jobs (re-transcoding, pruning) fire no hook.
-  Core PR candidate: a hook for every object-storage removal.
+## When a purge is needed
+
+Only after a **takedown**: content deleted because it must stop being reachable. Nothing else needs
+one. PeerTube stores every file under a fresh random name and deletes the old file on any rewrite,
+so edits, re-transcoding, new thumbnails and replaced files never leave stale content at a live URL.
+
+Deleting is the takedown. Blocking a video or making it private removes no file from storage.
+
+## Version 1
+
+- **Page** for moderators and administrators, linked from the left menu: a *Purge media cache*
+  button, and when and by whom the last purge was run.
+- The button purges everything cached for the media hostname. Files still in storage are simply
+  fetched again on the next view.
+- **Settings** (administrators): Cloudflare API token (Zone Read and Cache Purge on the zone), and
+  the media hostname, e.g. `media.example.com`. The zone is looked up from the hostname.
+
+## Not in version 1 (deliberate scope)
+
+Automatic purging. PeerTube has no takedown signal: a delete looks the same whether it is cleanup or
+a takedown. If it is ever built:
+
+- Trigger candidates: `action:api.video.deleted` when the deleter is not the owner;
+  `action:api.video.file-updated`; `action:api.video-caption.deleted`. Channel or account deletion,
+  studio edits and re-transcoding fire no per-file hook.
+- `action:api.video.deleted` fires before the storage deletion finishes. Purge, confirm Cloudflare
+  answers 404 for the video's files, and repeat until it does; otherwise the next viewer re-caches
+  the file.
+- Core PR candidate: a hook fired after every media file removal, carrying its URL.
 
 License: AGPL-3.0.
