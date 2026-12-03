@@ -1,0 +1,24 @@
+/* Vertical mode: PeerTube's player fills the window, plus a caption and a close button.
+   !important: video.js and PeerTube size and layer the player with their own fullscreen rules;
+   the z-index sits above PeerTube's fixed header (17500). */
+.video-js.vertical-feed {
+  position: fixed !important; inset: 0 !important; z-index: 20000 !important;
+  width: 100vw !important; height: 100dvh !important; max-height: none !important; padding: 0 !important;
+  background: #000;
+}
+.video-js.vertical-feed .vjs-tech { object-fit: contain; }
+
+/* The overlay lets every touch through to the player, except on its own button */
+.vertical-feed-overlay { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.vertical-feed-close {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); inset-inline-end: 12px;
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .45); color: #fff; font-size: 18px; line-height: 40px;
+  pointer-events: auto; cursor: pointer;
+}
+.vertical-feed-caption {
+  position: absolute; inset-inline: 16px 64px; bottom: 64px;
+  color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); unicode-bidi: plaintext; text-align: start;
+}
+.vertical-feed-title { font-weight: 700; font-size: 1.05rem; }
+.vertical-feed-channel { font-size: .9rem; opacity: .9; }

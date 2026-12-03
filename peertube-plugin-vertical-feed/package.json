@@ -1,0 +1,16 @@
+{
+  "name": "peertube-plugin-vertical-feed",
+  "version": "0.1.0",
+  "description": "A vertical feed made of PeerTube's own watch page: portrait videos fill the screen, swipe for the next",
+  "license": "AGPL-3.0",
+  "engine": { "peertube": ">=8.3.0" },
+  "keywords": [ "peertube", "plugin", "vertical", "portrait", "mobile", "feed" ],
+  "homepage": "https://github.com/solutionsunity/peertube-plugins/tree/main/peertube-plugin-vertical-feed",
+  "author": "Solutions Unity",
+  "bugs": "https://github.com/solutionsunity/peertube-plugins/issues",
+  "library": "./main.js",
+  "staticDirs": {},
+  "css": [ "assets/style.css" ],
+  "clientScripts": [ { "script": "client/common.js", "scopes": [ "common" ] } ],
+  "translations": { "ar": "./languages/ar.json" }
+}
