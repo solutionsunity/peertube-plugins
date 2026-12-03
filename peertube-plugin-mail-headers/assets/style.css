@@ -1,0 +1,3 @@
+.mail-headers-report { margin-top: .5rem; font-size: .9em; }
+.mail-headers-error { color: var(--red, #c0392b); }
+.mail-headers-ok { color: var(--fg-300, inherit); }

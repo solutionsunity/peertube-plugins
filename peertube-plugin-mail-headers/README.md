@@ -6,9 +6,9 @@ Mail providers read instructions from message headers: Amazon SES takes the tena
 configuration set from `X-SES-TENANT` and `X-SES-CONFIGURATION-SET`; other providers have their own.
 PeerTube has no setting for extra headers. This plugin adds one.
 
-Status: in design.
+Status: 0.1.0, running on its first instance (PeerTube 9.0).
 
-## Version 1
+## What it does
 
 - **Setting** (administrators): a list of headers, one per line, as `Name: value`. Any number of
   lines. Example:
@@ -24,10 +24,11 @@ Status: in design.
   their instruction headers (`X-SES-*`, `X-Mailgun-*`, `X-PM-*`, `X-SMTPAPI`), and one PeerTube
   never sets itself. So a custom header can never collide with, or replace, a header PeerTube or
   the mail standard owns (From, To, Subject, Date, Message-ID, Content-Type).
-- A line that is not `X-Name: value` is refused when the settings are saved, with the reason shown.
+- A line that is not `X-Name: value` is never sent. The settings page says so as you type, with
+  the reason, and the server logs a warning. (PeerTube has no way for a plugin to refuse a save.)
 - Changing the setting applies at once, without a restart.
 
-## Not in version 1 (deliberate scope)
+## Not included (deliberate scope)
 
 Headers outside `X-`, such as `List-Unsubscribe` or `Feedback-ID`. They describe the message rather
 than instruct the provider, and some would need per-email values.

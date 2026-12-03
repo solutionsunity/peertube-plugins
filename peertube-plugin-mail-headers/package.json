@@ -1,0 +1,16 @@
+{
+  "name": "peertube-plugin-mail-headers",
+  "version": "0.1.0",
+  "description": "Add custom X- headers to every email PeerTube sends, e.g. Amazon SES tenant and configuration set",
+  "license": "AGPL-3.0",
+  "engine": { "peertube": ">=9.0.0-rc.1 <9.1.0" },
+  "keywords": [ "peertube", "plugin", "email", "smtp", "ses" ],
+  "homepage": "https://github.com/solutionsunity/peertube-plugins/tree/main/peertube-plugin-mail-headers",
+  "author": "Solutions Unity",
+  "bugs": "https://github.com/solutionsunity/peertube-plugins/issues",
+  "library": "./main.js",
+  "staticDirs": {},
+  "css": [ "assets/style.css" ],
+  "clientScripts": [ { "script": "client/admin-plugin.js", "scopes": [ "admin-plugin" ] } ],
+  "translations": {}
+}
