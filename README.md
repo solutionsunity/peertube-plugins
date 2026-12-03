@@ -6,7 +6,7 @@ PeerTube plugins, one per folder. Each folder is its own npm package, versioned 
 |---|---|---|
 | [`peertube-plugin-cloudflare-purge`](peertube-plugin-cloudflare-purge/) | A "purge the media cache" button for moderators and administrators. | planned |
 | [`peertube-plugin-native-share`](peertube-plugin-native-share/) | Open the device's share sheet from PeerTube's Share button. | planned |
-| [`peertube-plugin-shorts`](peertube-plugin-shorts/) | A vertical, full-screen, swipe-to-next feed of short videos. | planned |
+| [`peertube-plugin-vertical-feed`](peertube-plugin-vertical-feed/) | A vertical feed made of PeerTube's own watch page: portrait videos fill the screen, swipe for the next. | planned |
 | [`peertube-plugin-mail-headers`](peertube-plugin-mail-headers/) | Add headers to PeerTube's outgoing email. | blocked |
 
 ## Layout
