@@ -2,8 +2,8 @@ name: Publish
 
 # A push to main publishes every plugin whose package.json version is not on npm yet, then tags the
 # commit <name>-v<version> (e.g. vertical-feed-v0.2.0). Each plugin has its own version; npm is the
-# release record, CHANGELOG.md in each folder holds the notes. Already published versions and
-# existing tags are skipped, so a failed run is finished by running it again (Actions → Run workflow).
+# release record, CHANGELOG.md in each folder holds the notes. Already published versions are
+# skipped, so a failed run is finished by running it again (Actions → Run workflow).
 #
 # npm: OIDC Trusted Publishing, no npm token. One-time setup on npmjs.com, per package
 # (the package must exist first, so a plugin's first version is published by hand):
@@ -65,18 +65,13 @@ jobs:
           sudo cp -rf /tmp/package "${NPM_LIB}"
           npm --version
 
-      - name: Publish to npm
+      - name: Publish to npm and tag
         if: env.NEW != ''
         run: |
-          for d in $NEW; do (cd "$d" && npm publish --access public); done
-
-      - name: Tag published versions
-        run: |
-          # Tags every version that is on npm and not yet tagged, so a tag means "this commit is that release".
-          git fetch --tags --quiet
-          for d in peertube-plugin-*/; do
-            d=${d%/}; V=$(node -p "require('./$d/package.json').version"); T="${d#peertube-plugin-}-v$V"
-            git rev-parse -q --verify "refs/tags/$T" >/dev/null && continue
-            npm view "$d@$V" version >/dev/null 2>&1 || continue
+          # Tags right after a successful publish: npm takes minutes to list a new version, so the
+          # registry cannot be asked yet. A tag means "this commit is that release".
+          for d in $NEW; do
+            V=$(node -p "require('./$d/package.json').version"); T="${d#peertube-plugin-}-v$V"
+            (cd "$d" && npm publish --access public)
             git tag "$T" && git push origin "refs/tags/$T" && echo "tagged $T"
           done
