@@ -21,11 +21,13 @@ peertube-plugin-<name>/
 
 ## Release
 
-- Tag per plugin: `<name>-v<version>`, e.g. `cloudflare-purge-v1.0.0`.
-- Publish from the plugin's folder: `npm publish`.
+- Tag per plugin: `<name>-v<version>`, e.g. `cloudflare-purge-v1.0.0`. Pushing the tag publishes that
+  plugin to npm and creates its GitHub Release ([`publish.yml`](.github/workflows/publish.yml)).
+- A plugin's first version is published by hand from its folder (`npm publish`); npm's trusted
+  publisher can be set only on an existing package.
 - Names stay unscoped: PeerTube installs only packages named `peertube-plugin-*` or `peertube-theme-*`.
   Ownership goes to the organisation after the first publish:
-  `npm access grant read-write solutionsunity:<team> <package>`.
+  `npm access grant read-write suco:developers <package>`.
 - Once on npm, a plugin appears in PeerTube's plugin index and in every instance's admin search.
 
 ## License

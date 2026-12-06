@@ -1,0 +1,82 @@
+name: Publish
+
+# One tag, one plugin release: npm and a GitHub Release. Cut it from the plugin's folder:
+#   set "version" in package.json, commit, then
+#   git tag <name>-v<x.y.z> && git push origin main <name>-v<x.y.z>      e.g. vertical-feed-v0.2.0
+# Every step skips what is already published, so a partial release is finished by running the
+# workflow again (Actions → Publish → Run workflow) with the same tag.
+#
+# npm: OIDC Trusted Publishing, no npm token. One-time setup on npmjs.com, per package
+# (the package must exist first, so a plugin's first version is published by hand):
+#   Package → Settings → Trusted publisher → GitHub Actions
+#     Repository : solutionsunity/peertube-plugins
+#     Workflow   : publish.yml
+#     Environment: npm
+#
+# OIDC needs all three: npm 11.5.1+ (the "Upgrade npm" step), registry-url in setup-node,
+# and the id-token: write permission.
+
+on:
+  push:
+    tags:
+      - "*-v[0-9]*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. vertical-feed-v0.2.0"
+        required: true
+
+jobs:
+  publish:
+    name: Publish one plugin
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write  # GitHub Release
+      id-token: write  # npm trusted publishing
+
+    steps:
+      - name: Resolve the tag
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          [[ "$TAG" =~ ^([a-z0-9-]+)-v([0-9]+\.[0-9]+\.[0-9]+.*)$ ]] || { echo "bad tag: $TAG"; exit 1; }
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "PKG=peertube-plugin-${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+          echo "V=${BASH_REMATCH[2]}" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Tag and package.json agree
+        run: |
+          cd "$PKG"
+          [ "$(node -p "require('./package.json').name")" = "$PKG" ]
+          [ "$(node -p "require('./package.json').version")" = "$V" ]
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"  # writes .npmrc; OIDC requires this
+
+      - name: Upgrade npm for OIDC support
+        run: |
+          # The runner's npm cannot upgrade itself (missing bundled deps), and corepack leaves PATH
+          # unchanged without "packageManager": replace the installed npm files with a fresh tarball.
+          NPM_VER=$(python3 -c "import urllib.request,json; print(json.loads(urllib.request.urlopen('https://registry.npmjs.org/npm/latest').read())['version'])")
+          curl -fsSL "https://registry.npmjs.org/npm/-/npm-${NPM_VER}.tgz" | tar xz -C /tmp
+          NPM_LIB=$(node -e "console.log(require('path').join(process.execPath,'..','..','lib','node_modules','npm'))")
+          sudo rm -rf "${NPM_LIB}"
+          sudo cp -rf /tmp/package "${NPM_LIB}"
+          npm --version
+
+      - name: Publish to npm
+        working-directory: ${{ env.PKG }}
+        run: |
+          if npm view "$PKG@$V" version >/dev/null 2>&1; then echo "npm: $PKG@$V already published"
+          else npm publish --access public; fi
+
+      - name: GitHub Release
+        run: gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$PKG $V" --notes "https://www.npmjs.com/package/$PKG/v/$V"
+        env:
+          GH_TOKEN: ${{ github.token }}
