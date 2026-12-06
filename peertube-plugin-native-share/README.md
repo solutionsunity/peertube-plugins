@@ -1,5 +1,7 @@
 # peertube-plugin-native-share
 
+[![npm](https://img.shields.io/npm/v/peertube-plugin-native-share)](https://www.npmjs.com/package/peertube-plugin-native-share)
+
 A "Share via…" button in PeerTube's Share dialog that opens the device's own share sheet.
 
 PeerTube's Share dialog offers a link, a QR code and an embed code. On a phone, people expect the

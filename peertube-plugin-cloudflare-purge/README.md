@@ -1,5 +1,7 @@
 # peertube-plugin-cloudflare-purge
 
+[![npm](https://img.shields.io/npm/v/peertube-plugin-cloudflare-purge)](https://www.npmjs.com/package/peertube-plugin-cloudflare-purge)
+
 A "purge the media cache" button for moderators and administrators.
 
 When PeerTube's public media is served through Cloudflare (for example an R2 bucket behind a custom

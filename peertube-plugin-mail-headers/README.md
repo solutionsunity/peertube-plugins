@@ -1,5 +1,7 @@
 # peertube-plugin-mail-headers
 
+[![npm](https://img.shields.io/npm/v/peertube-plugin-mail-headers)](https://www.npmjs.com/package/peertube-plugin-mail-headers)
+
 Add custom headers to every email PeerTube sends.
 
 Mail providers read instructions from message headers: Amazon SES takes the tenant and the

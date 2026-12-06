@@ -1,5 +1,7 @@
 # peertube-plugin-vertical-feed
 
+[![npm](https://img.shields.io/npm/v/peertube-plugin-vertical-feed)](https://www.npmjs.com/package/peertube-plugin-vertical-feed)
+
 A vertical feed made of PeerTube's own watch page: portrait videos fill the screen, and a swipe
 moves to the next one.
 
