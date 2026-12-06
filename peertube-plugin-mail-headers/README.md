@@ -1,6 +1,6 @@
 # peertube-plugin-mail-headers
 
-[![npm](https://img.shields.io/npm/v/peertube-plugin-mail-headers)](https://www.npmjs.com/package/peertube-plugin-mail-headers)
+[![npm](https://img.shields.io/npm/v/peertube-plugin-mail-headers)](https://www.npmjs.com/package/peertube-plugin-mail-headers) [![downloads](https://img.shields.io/npm/dm/peertube-plugin-mail-headers)](https://www.npmjs.com/package/peertube-plugin-mail-headers)
 
 Add custom headers to every email PeerTube sends.
 
