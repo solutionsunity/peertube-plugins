@@ -1,6 +1,6 @@
 {
   "name": "peertube-plugin-mail-headers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Add custom X- headers to every email PeerTube sends, e.g. Amazon SES tenant and configuration set",
   "license": "AGPL-3.0",
   "engine": { "peertube": ">=9.0.0-rc.1 <9.1.0" },

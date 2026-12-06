@@ -1,6 +1,6 @@
 {
   "name": "peertube-plugin-vertical-feed",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A vertical feed made of PeerTube's own watch page: portrait videos fill the screen, swipe for the next",
   "license": "AGPL-3.0",
   "engine": { "peertube": ">=8.3.0" },
