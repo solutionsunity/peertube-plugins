@@ -6,8 +6,7 @@ PeerTube's Share dialog offers a link, a QR code and an embed code. On a phone, 
 system share sheet: WhatsApp, Telegram, Messages, and whatever else is installed. This plugin adds
 that as one button.
 
-Status: 0.1.0, running on its first instance. The automatic sheet is verified in a browser with a
-stand-in for the share sheet; on real iPhone and Android devices it is still to be confirmed.
+Status: 0.1.0, running on its first instance and tested there on a phone.
 
 ## What it does
 
@@ -22,9 +21,6 @@ stand-in for the share sheet; on real iPhone and Android devices it is still to 
   currently shows, so the dialog's options (start time, playlist position) carry over.
 - Where the Web Share API is missing, the dialog is unchanged.
 - Client only: no server code, no settings. Label in English and Arabic.
-
-To verify on real devices before release: that iOS Safari and Android Chrome accept the automatic
-sheet. If one refuses, that browser gets the two-tap path.
 
 ## Not included (deliberate scope)
 

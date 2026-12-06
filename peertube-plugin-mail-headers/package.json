@@ -7,6 +7,7 @@
   "keywords": [ "peertube", "plugin", "email", "smtp", "ses" ],
   "homepage": "https://github.com/solutionsunity/peertube-plugins/tree/main/peertube-plugin-mail-headers",
   "author": "Solutions Unity",
+  "repository": { "type": "git", "url": "git+https://github.com/solutionsunity/peertube-plugins.git", "directory": "peertube-plugin-mail-headers" },
   "bugs": "https://github.com/solutionsunity/peertube-plugins/issues",
   "library": "./main.js",
   "staticDirs": {},

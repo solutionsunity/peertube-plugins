@@ -3,8 +3,7 @@
 A vertical feed made of PeerTube's own watch page: portrait videos fill the screen, and a swipe
 moves to the next one.
 
-Status: 0.1.0, running on its first instance. Verified in a phone-profile browser; behaviour on real
-iPhone and Android devices is still to be confirmed.
+Status: 0.1.0, running on its first instance and tested there on a phone.
 
 ## Principle
 

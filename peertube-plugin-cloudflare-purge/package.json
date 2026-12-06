@@ -7,6 +7,7 @@
   "keywords": [ "peertube", "plugin", "cloudflare", "cache" ],
   "homepage": "https://github.com/solutionsunity/peertube-plugins/tree/main/peertube-plugin-cloudflare-purge",
   "author": "Solutions Unity",
+  "repository": { "type": "git", "url": "git+https://github.com/solutionsunity/peertube-plugins.git", "directory": "peertube-plugin-cloudflare-purge" },
   "bugs": "https://github.com/solutionsunity/peertube-plugins/issues",
   "library": "./main.js",
   "staticDirs": {},
