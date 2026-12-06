@@ -1,10 +1,9 @@
 name: Publish
 
-# One tag, one plugin release: npm and a GitHub Release. Cut it from the plugin's folder:
-#   set "version" in package.json, commit, then
-#   git tag <name>-v<x.y.z> && git push origin main <name>-v<x.y.z>      e.g. vertical-feed-v0.2.0
-# Every step skips what is already published, so a partial release is finished by running the
-# workflow again (Actions → Publish → Run workflow) with the same tag.
+# A push to main publishes every plugin whose package.json version is not on npm yet, then tags the
+# commit <name>-v<version> (e.g. vertical-feed-v0.2.0). Each plugin has its own version; npm is the
+# release record, CHANGELOG.md in each folder holds the notes. Already published versions and
+# existing tags are skipped, so a failed run is finished by running it again (Actions → Run workflow).
 #
 # npm: OIDC Trusted Publishing, no npm token. One-time setup on npmjs.com, per package
 # (the package must exist first, so a plugin's first version is published by hand):
@@ -18,48 +17,44 @@ name: Publish
 
 on:
   push:
-    tags:
-      - "*-v[0-9]*"
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Release tag, e.g. vertical-feed-v0.2.0"
-        required: true
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
-    name: Publish one plugin
+    name: Publish new plugin versions
     runs-on: ubuntu-latest
     environment: npm
     permissions:
-      contents: write  # GitHub Release
+      contents: write  # tags
       id-token: write  # npm trusted publishing
 
     steps:
-      - name: Resolve the tag
-        run: |
-          TAG="${{ inputs.tag || github.ref_name }}"
-          [[ "$TAG" =~ ^([a-z0-9-]+)-v([0-9]+\.[0-9]+\.[0-9]+.*)$ ]] || { echo "bad tag: $TAG"; exit 1; }
-          echo "TAG=$TAG" >> "$GITHUB_ENV"
-          echo "PKG=peertube-plugin-${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
-          echo "V=${BASH_REMATCH[2]}" >> "$GITHUB_ENV"
-
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.TAG }}
-
-      - name: Tag and package.json agree
-        run: |
-          cd "$PKG"
-          [ "$(node -p "require('./package.json').name")" = "$PKG" ]
-          [ "$(node -p "require('./package.json').version")" = "$V" ]
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"  # writes .npmrc; OIDC requires this
 
+      - name: Find unpublished versions
+        run: |
+          NEW=""
+          for d in peertube-plugin-*/; do
+            d=${d%/}
+            [ "$(node -p "require('./$d/package.json').name")" = "$d" ] || { echo "$d: name differs from folder"; exit 1; }
+            V=$(node -p "require('./$d/package.json').version")
+            if npm view "$d@$V" version >/dev/null 2>&1; then echo "$d@$V: on npm"
+            else echo "$d@$V: new"; NEW="$NEW $d"; fi
+          done
+          echo "NEW=$NEW" >> "$GITHUB_ENV"
+
       - name: Upgrade npm for OIDC support
+        if: env.NEW != ''
         run: |
           # The runner's npm cannot upgrade itself (missing bundled deps), and corepack leaves PATH
           # unchanged without "packageManager": replace the installed npm files with a fresh tarball.
@@ -71,12 +66,17 @@ jobs:
           npm --version
 
       - name: Publish to npm
-        working-directory: ${{ env.PKG }}
+        if: env.NEW != ''
         run: |
-          if npm view "$PKG@$V" version >/dev/null 2>&1; then echo "npm: $PKG@$V already published"
-          else npm publish --access public; fi
+          for d in $NEW; do (cd "$d" && npm publish --access public); done
 
-      - name: GitHub Release
-        run: gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$PKG $V" --notes "https://www.npmjs.com/package/$PKG/v/$V"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Tag published versions
+        run: |
+          # Tags every version that is on npm and not yet tagged, so a tag means "this commit is that release".
+          git fetch --tags --quiet
+          for d in peertube-plugin-*/; do
+            d=${d%/}; V=$(node -p "require('./$d/package.json').version"); T="${d#peertube-plugin-}-v$V"
+            git rev-parse -q --verify "refs/tags/$T" >/dev/null && continue
+            npm view "$d@$V" version >/dev/null 2>&1 || continue
+            git tag "$T" && git push origin "refs/tags/$T" && echo "tagged $T"
+          done

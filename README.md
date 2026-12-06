@@ -21,8 +21,13 @@ peertube-plugin-<name>/
 
 ## Release
 
-- Tag per plugin: `<name>-v<version>`, e.g. `cloudflare-purge-v1.0.0`. Pushing the tag publishes that
-  plugin to npm and creates its GitHub Release ([`publish.yml`](.github/workflows/publish.yml)).
+Each plugin carries its own version; npm is the release record and each folder's `CHANGELOG.md`
+holds the notes.
+
+- To release: raise `version` in the plugin's `package.json`, add its entry to `CHANGELOG.md`, push
+  to `main`. [`publish.yml`](.github/workflows/publish.yml) publishes every plugin whose version is
+  not on npm yet, then tags the commit `<name>-v<version>`, e.g. `cloudflare-purge-v1.0.0`.
+- A version that reaches `main` is published: npm versions cannot be taken back.
 - A plugin's first version is published by hand from its folder (`npm publish`); npm's trusted
   publisher can be set only on an existing package.
 - Names stay unscoped: PeerTube installs only packages named `peertube-plugin-*` or `peertube-theme-*`.
