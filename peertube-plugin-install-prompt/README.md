@@ -1,5 +1,7 @@
 # peertube-plugin-install-prompt
 
+[![npm](https://img.shields.io/npm/v/peertube-plugin-install-prompt)](https://www.npmjs.com/package/peertube-plugin-install-prompt) [![downloads](https://img.shields.io/npm/dm/peertube-plugin-install-prompt)](https://www.npmjs.com/package/peertube-plugin-install-prompt)
+
 One install banner for PeerTube's web app, on every browser that can install it.
 
 PeerTube ships a web app manifest, so phones and desktop browsers can install an instance like an

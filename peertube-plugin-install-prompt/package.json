@@ -1,6 +1,6 @@
 {
   "name": "peertube-plugin-install-prompt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One install banner for the PeerTube web app on every browser that can install it: the browser's install dialog where it exists, the steps (Add to Home Screen) elsewhere",
   "license": "AGPL-3.0",
   "engine": { "peertube": ">=9.0.0" },
