@@ -1,0 +1,12 @@
+{
+  "Install {name}": "تثبيت {name}",
+  "Open it from your home screen, like an app.": "افتحه من الشاشة الرئيسية مثل أي تطبيق.",
+  "Install": "تثبيت",
+  "Not now": "ليس الآن",
+  "Close": "إغلاق",
+  "Tap Share {icon} (it may be under ⋯), then Add to Home Screen.": "اضغط على «مشاركة» {icon} (قد تكون ضمن ⋯)، ثم «إضافة إلى الشاشة الرئيسية».",
+  "Open the browser menu {icon}, then Install or Add to Home screen.": "افتح قائمة المتصفح {icon}، ثم اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية».",
+  "Install app": "تثبيت التطبيق",
+  "This browser cannot install {name}. Open it in Chrome or Edge, or on your phone.": "لا يدعم هذا المتصفح تثبيت {name}. افتحه في Chrome أو Edge، أو على هاتفك.",
+  "Installed.": "تم التثبيت."
+}

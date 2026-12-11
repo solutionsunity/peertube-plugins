@@ -1,0 +1,26 @@
+.install-prompt {
+  position: fixed;
+  inset-inline: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 17500;
+  display: flex;
+  gap: 0.75rem;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--bg-secondary-450);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.install-prompt-icon { width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0; }
+.install-prompt-body { flex: 1; min-width: 0; }
+.install-prompt-text { margin: 0 0 0.75rem; }
+.install-prompt-text strong { display: block; margin-bottom: 0.25rem; }
+.install-prompt-glyph { display: inline-block; margin-inline: 0.2em; vertical-align: -0.15em; font-weight: bold; }
+.install-prompt-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+.install-prompt-page { max-width: 40rem; }
+.install-prompt-page .install-prompt-icon { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 1rem; }

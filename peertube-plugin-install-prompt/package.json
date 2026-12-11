@@ -1,0 +1,17 @@
+{
+  "name": "peertube-plugin-install-prompt",
+  "version": "0.1.0",
+  "description": "One install banner for the PeerTube web app on every browser that can install it: the browser's install dialog where it exists, the steps (Add to Home Screen) elsewhere",
+  "license": "AGPL-3.0",
+  "engine": { "peertube": ">=9.0.0" },
+  "keywords": [ "peertube", "plugin", "pwa", "install", "mobile" ],
+  "homepage": "https://github.com/solutionsunity/peertube-plugins/tree/main/peertube-plugin-install-prompt",
+  "author": "Solutions Unity",
+  "repository": { "type": "git", "url": "git+https://github.com/solutionsunity/peertube-plugins.git", "directory": "peertube-plugin-install-prompt" },
+  "bugs": "https://github.com/solutionsunity/peertube-plugins/issues",
+  "library": "./main.js",
+  "staticDirs": {},
+  "css": [ "assets/style.css" ],
+  "clientScripts": [ { "script": "client/common.js", "scopes": [ "common" ] } ],
+  "translations": { "ar": "./languages/ar.json" }
+}
